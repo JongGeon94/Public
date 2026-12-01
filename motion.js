@@ -195,7 +195,17 @@
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
 
-  document.querySelectorAll(revealSelector).forEach(function (el) {
+  function watch(el) {
+    if (!el || el.getAttribute("data-reveal") === "1") return;
+    el.setAttribute("data-reveal", "1");
     io.observe(el);
-  });
+  }
+
+  document.querySelectorAll(revealSelector).forEach(watch);
+
+  window.revealNew = function (root) {
+    if (typeof anime === "undefined" || reduce) return;
+    var scope = root && root.querySelectorAll ? root : document;
+    scope.querySelectorAll(revealSelector).forEach(watch);
+  };
 })();

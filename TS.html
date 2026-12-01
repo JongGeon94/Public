@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css?v=30">
   <script>document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},2500);</script>
 </head>
-<body>
+<body data-alumni-page="company" data-alumni-company="TS">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">대/공기업반 자료</a>
@@ -126,11 +126,14 @@
             <div class="student-photo">사진</div>
           </a>
         </div>
+        <div class="student-grid" id="alumniGrid" hidden></div>
       </section>
     </section>
     <p class="version">Version 5</p>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
   <script src="motion.js"></script>
+  <script src="alumni-config.js?v=1"></script>
+  <script src="alumni.js?v=7"></script>
 </body>
 </html>
