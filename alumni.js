@@ -192,22 +192,19 @@
     }
     var timing = headerCell(/^취업시기$/);
     var assigned = headerCell(/^취업기업$/);
+    var companyName = assigned.value || where;
+    var later = timing.found && /고졸이후/.test(timing.value.replace(/\s+/g, ""));
     var place = "after";
     var companyPage = "";
-    if (timing.found) {
-      if (/고졸이후/.test(timing.value.replace(/\s+/g, ""))) {
-        place = "after";
-      } else {
-        place = "hold";
-        COMPANY_PAGES.some(function (company) {
-          if (assigned.value && company.test.test(assigned.value)) {
-            place = "company";
-            companyPage = company.id;
-            return true;
-          }
-          return false;
-        });
-      }
+    if (!later) {
+      COMPANY_PAGES.some(function (company) {
+        if (companyName && company.test.test(companyName)) {
+          place = "company";
+          companyPage = company.id;
+          return true;
+        }
+        return false;
+      });
     }
     var message = text(column(source, ["message", "후배에게", "후배"], /6-1[\.\)]|후배들에게 하고 싶은 말/));
     var messageLong = triState(pick(source, ["messageLong", "후배긴글"]));
