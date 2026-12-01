@@ -18,7 +18,8 @@
     { id: "KHNP", test: /한국수력원자력|한수원|\bKHNP\b/i },
     { id: "KPS", test: /한전\s*KPS|\bKPS\b/i },
     { id: "KORAIL", test: /한국철도|코레일|KORAIL/i },
-    { id: "TS", test: /한국교통안전|교통안전공단/ }
+    { id: "TS", test: /한국교통안전|교통안전공단/ },
+    { id: "KAI", test: /한국항공우주|\bKAI\b|^카이$/i }
   ];
   var PRESET = {
     "man.png": { dark: true },

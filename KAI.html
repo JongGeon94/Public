@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="style.css?v=25">
   <script>document.documentElement.classList.add("motion");setTimeout(function(){if(!window.__motionReady)document.documentElement.classList.remove("motion")},2500);</script>
 </head>
-<body>
+<body data-alumni-page="company" data-alumni-company="KAI">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="index.html">대/공기업반 자료</a>
@@ -123,28 +123,8 @@
 
       <section class="section" id="students">
         <h2 class="section-title">우리 학교 합격생.</h2>
-        <div class="student-grid">
-          <a class="student-card" href="KAI/합격생1.html">
-            <strong>정O건</strong>
-            <span>마이스터 13기 / AI자동화과</span>
-            <div class="student-photo">사진</div>
-          </a>
-          <a class="student-card" href="KAI/합격생2.html">
-            <strong>합격생 2</strong>
-            <span>기수 / 학과</span>
-            <div class="student-photo">사진</div>
-          </a>
-          <a class="student-card" href="KAI/합격생3.html">
-            <strong>합격생 3</strong>
-            <span>기수 / 학과</span>
-            <div class="student-photo">사진</div>
-          </a>
-          <a class="student-card" href="KAI/합격생4.html">
-            <strong>합격생 4</strong>
-            <span>기수 / 학과</span>
-            <div class="student-photo">사진</div>
-          </a>
-        </div>
+
+        <div class="student-grid" id="alumniGrid" hidden></div>
       </section>
     </section>
     <p class="version">Version 5</p>
@@ -152,5 +132,7 @@
   <script src="self-check.js?v=8"></script>
   <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
   <script src="motion.js"></script>
+  <script src="alumni-config.js?v=1"></script>
+  <script src="alumni.js?v=9"></script>
 </body>
 </html>
