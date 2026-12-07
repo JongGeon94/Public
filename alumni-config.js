@@ -16,4 +16,4 @@
 // 새 선배는 시트에 행을 추가하면 됩니다. 아이디는 한 번 정하면 바꾸지 않습니다.
 // 공개 칸이 FALSE 인 행은 사이트에 나오지 않습니다.
 // 사진은 파일 이름(졸업이후 폴더)이나 이미지 주소입니다. 구글 드라이브 파일은 링크 공유가 켜져 있어야 합니다.
-window.ALUMNI_SOURCE = "https://script.google.com/macros/s/AKfycby5Q8DVFEMQ-rwplwjaZK21E0lX07FVLiP3lJk4V_owtLw5ov6hNn_82WpHZHrx_yGOZQ/exec";
+window.ALUMNI_SOURCE = "https://script.google.com/macros/s/AKfycby6Gt02H1X_GBgKH5leH9nM6GKY_4eMhVvrTsavhKP_zICslzfvaiG-RTCFjP2TdEkmAw/exec";
