@@ -9,7 +9,7 @@
  * 폼으로 올린 사진은 드라이브에서 비공개입니다. 이 스크립트가 링크 공개로 바꾼 뒤 페이지에 넣습니다.
  * 코드를 바꾼 뒤에는 다시 배포하고, 드라이브 권한 요청이 나오면 허용합니다.
  *
- * 시트 이름은 "졸업생" 입니다. 없으면 첫 번째 시트를 읽습니다.
+ * 응답 시트는 아래 주소의 gid 탭입니다. 그 탭이 없으면 응답이 가장 많은 탭을 읽습니다.
  * 헤더는 data/alumni.csv 첫 줄과 같게 맞춥니다.
  * 메뉴 "졸업생 > 헤더 만들기"로 첫 줄을 넣을 수 있습니다.
  */
@@ -43,9 +43,30 @@ function setupAlumniSheet() {
   }
 }
 
+var RESPONSE_SPREADSHEET_ID = "1C1mL0IqsW8kOPmAJbWVUO8RPKp6nai_3Lwr1jF4zo4Q";
+var RESPONSE_SHEET_ID = 948050181;
+
 function alumniSheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  return ss.getSheetByName("졸업생") || ss.getSheets()[0];
+  try {
+    var opened = SpreadsheetApp.openById(RESPONSE_SPREADSHEET_ID);
+    if (opened) ss = opened;
+  } catch (err) {}
+  var byId = ss.getSheetById(RESPONSE_SHEET_ID);
+  if (byId) return byId;
+  var sheets = ss.getSheets();
+  var best = null;
+  var bestRows = -1;
+  for (var i = 0; i < sheets.length; i++) {
+    var header = sheets[i].getRange(1, 1, 1, Math.max(sheets[i].getLastColumn(), 1)).getDisplayValues()[0].join(" ");
+    if (header.indexOf("1-1") === -1 && header.indexOf("합격") === -1) continue;
+    var rows = sheets[i].getLastRow();
+    if (rows > bestRows) {
+      best = sheets[i];
+      bestRows = rows;
+    }
+  }
+  return best || ss.getSheetByName("졸업생") || sheets[0];
 }
 
 function doGet() {
